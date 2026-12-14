@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart University | Academic Resource Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main id="authPage" class="auth-layout">
+    <section class="welcome-panel">
+      <div class="brand-mark">SU</div>
+      <p class="eyebrow">ACADEMIC RESOURCE PORTAL</p>
+      <h1>Smart University</h1>
+      <p class="welcome-copy">One place to access, manage and share academic learning resources.</p>
+      <div class="feature-list">
+        <span>✓ Secure academic resources</span>
+        <span>✓ Easy document sharing</span>
+        <span>✓ Student and faculty access</span>
+      </div>
+      <p class="panel-note">Secure · Simple · Accessible</p>
+    </section>
+
+    <section class="auth-card">
+      <div class="auth-tabs">
+        <button class="tab active" id="loginTab" type="button">Sign in</button>
+        <button class="tab" id="signupTab" type="button">Create account</button>
+      </div>
+
+      <form id="loginForm">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Sign in to your account</h2>
+        <p class="muted">Use your registered university email.</p>
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" type="email" placeholder="name@university.edu" required>
+        <label for="loginPassword">Password</label>
+        <div class="password-field">
+          <input id="loginPassword" type="password" placeholder="Enter password" required>
+          <button type="button" class="text-button" id="togglePassword">Show</button>
+        </div>
+        <div class="form-row">
+          <label class="check-label"><input id="rememberMe" type="checkbox"> Remember me</label>
+          <button type="button" class="text-button" id="forgotButton">Forgot password?</button>
+        </div>
+        <button class="primary-button full" type="submit">Sign in <span>→</span></button>
+      </form>
+
+      <form id="signupForm" class="hidden">
+        <p class="eyebrow">JOIN THE PORTAL</p>
+        <h2>Create your account</h2>
+        <p class="muted">New accounts require administrator approval.</p>
+        <label for="signupName">Full name</label>
+        <input id="signupName" type="text" placeholder="Your full name" required>
+        <label for="signupEmail">Email address</label>
+        <input id="signupEmail" type="email" placeholder="name@university.edu" required>
+        <label for="signupDepartment">Department</label>
+        <input id="signupDepartment" type="text" placeholder="e.g. Computer Applications" required>
+        <label for="signupPassword">Password (minimum 6 characters)</label>
+        <input id="signupPassword" type="password" minlength="6" placeholder="Create a password" required>
+        <button class="primary-button full" type="submit">Create student account <span>→</span></button>
+      </form>
+
+      <div id="authMessage" class="message" aria-live="polite"></div>
+      <p class="auth-foot">Authorized students, faculty and administrators only.</p>
+    </section>
+  </main>
+
+  <main id="appPage" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark small">SU</div><div><strong>Smart University</strong><small>Resource Portal</small></div></div>
+      <div class="user-mini"><div class="avatar" id="userAvatar">U</div><div><strong id="sidebarName">User</strong><small id="sidebarRole">Student</small></div></div>
+      <nav id="mainNav">
+        <button class="nav-link active" data-view="overview">▦ <span>Overview</span></button>
+        <button class="nav-link" data-view="documents">▤ <span>Documents</span></button>
+        <button class="nav-link faculty-only hidden" data-view="upload">↑ <span>Upload document</span></button>
+        <button class="nav-link admin-only hidden" data-view="users">♙ <span>User management</span></button>
+        <button class="nav-link admin-only hidden" data-view="categories">▦ <span>Categories</span></button>
+        <button class="nav-link admin-only hidden" data-view="activity">◷ <span>Activity logs</span></button>
+      </nav>
+      <button id="logoutButton" class="logout-button">↪ Sign out</button>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow">SMART UNIVERSITY</p><h1 id="pageTitle">Overview</h1></div>
+        <div class="topbar-user"><span id="topbarName">User</span><div class="avatar" id="topbarAvatar">U</div></div>
+      </header>
+
+      <section id="overviewView" class="view">
+        <div class="welcome-banner">
+          <div><p class="eyebrow light">YOUR ACADEMIC WORKSPACE</p><h2 id="welcomeTitle">Welcome back!</h2><p>Find and manage academic resources from one place.</p></div>
+          <div class="banner-symbol">SU</div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon">▤</span><p>Total documents</p><strong id="statDocuments">—</strong></article>
+          <article class="stat-card"><span class="stat-icon">↓</span><p>My uploads</p><strong id="statUploads">—</strong></article>
+          <article class="stat-card admin-only hidden"><span class="stat-icon">♙</span><p>Registered users</p><strong id="statUsers">—</strong></article>
+          <article class="stat-card admin-only hidden"><span class="stat-icon">◷</span><p>Pending approvals</p><strong id="statPending">—</strong></article>
+        </div>
+        <div class="section-heading"><div><h2>Recently added</h2><p class="muted">Latest academic resources in the portal</p></div><button class="outline-button" data-go="documents">View all documents →</button></div>
+        <div id="recentDocuments" class="document-grid"></div>
+      </section>
+
+      <section id="documentsView" class="view hidden">
+        <div class="section-heading"><div><h2>Academic documents</h2><p class="muted">Search and access available learning materials.</p></div></div>
+        <div class="filter-bar">
+          <input id="searchInput" type="search" placeholder="Search by title or description">
+          <select id="departmentFilter"><option value="">All departments</option></select>
+          <select id="categoryFilter"><option value="">All categories</option></select>
+        </div>
+        <div id="documentList" class="document-grid"></div>
+      </section>
+
+      <section id="uploadView" class="view hidden">
+        <div class="section-heading"><div><h2>Upload academic document</h2><p class="muted">Share a resource with authorized university users.</p></div></div>
+        <form id="uploadForm" class="content-card form-card">
+          <div class="two-column">
+            <div><label for="docTitle">Document title</label><input id="docTitle" required maxlength="120" placeholder="e.g. Cloud Computing Notes"></div>
+            <div><label for="docCategory">Category</label><select id="docCategory" required></select></div>
+            <div><label for="docDepartment">Department</label><input id="docDepartment" required placeholder="Department name"></div>
+            <div><label for="docCourse">Course / subject</label><input id="docCourse" placeholder="e.g. Cloud Fundamentals"></div>
+          </div>
+          <label for="docDescription">Description</label><textarea id="docDescription" rows="3" placeholder="Briefly describe this document"></textarea>
+          <label for="docFile">Choose file (PDF, DOC, DOCX, PPT, PPTX, JPG or PNG; max 10 MB)</label>
+          <input id="docFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" required>
+          <button class="primary-button" type="submit">Upload document ↑</button>
+          <div id="uploadMessage" class="message"></div>
+        </form>
+      </section>
+
+      <section id="usersView" class="view hidden">
+        <div class="section-heading"><div><h2>User management</h2><p class="muted">Approve accounts and manage portal roles.</p></div></div>
+        <div class="content-card table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody id="usersTable"></tbody></table></div>
+      </section>
+
+      <section id="categoriesView" class="view hidden">
+        <div class="section-heading"><div><h2>Document categories</h2><p class="muted">Organize resources into useful categories.</p></div></div>
+        <form id="categoryForm" class="inline-form content-card"><input id="newCategory" placeholder="New category name" required><button class="primary-button" type="submit">Add category</button></form>
+        <div id="categoryList" class="content-card category-list"></div>
+      </section>
+
+      <section id="activityView" class="view hidden">
+        <div class="section-heading"><div><h2>Activity logs</h2><p class="muted">Recent actions recorded in the system.</p></div></div>
+        <div class="content-card table-wrap"><table><thead><tr><th>User</th><th>Action</th><th>Date</th></tr></thead><tbody id="activityTable"></tbody></table></div>
+      </section>
+      <footer class="app-footer">Hiranya Project University-academics · © 2026 Smart University</footer>
+    </section>
+  </main>
+
+  <div id="editModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" id="closeEdit" type="button">×</button>
+      <h2>Edit document</h2>
+      <form id="editForm">
+        <input id="editId" type="hidden">
+        <label for="editTitle">Title</label><input id="editTitle" required>
+        <label for="editDescription">Description</label><textarea id="editDescription" rows="3"></textarea>
+        <label for="editCategory">Category</label><select id="editCategory"></select>
+        <label for="editDepartment">Department</label><input id="editDepartment" required>
+        <label for="editCourse">Course / subject</label><input id="editCourse">
+        <button class="primary-button full" type="submit">Save changes</button>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast" aria-live="polite"></div>
+</body>
+</html>

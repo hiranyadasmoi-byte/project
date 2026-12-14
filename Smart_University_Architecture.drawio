@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<mxfile host="app.diagrams.net" modified="2026-12-15T00:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="smart-university-architecture" name="System Architecture">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="SMART UNIVERSITY — SYSTEM ARCHITECTURE" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fontStyle=1;fontColor=#17324D;" vertex="1" parent="1">
+          <mxGeometry x="170" y="20" width="830" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="users" value="&lt;b&gt;USERS&lt;/b&gt;&lt;br&gt;Administrator&amp;nbsp; • &amp;nbsp;Faculty&amp;nbsp; • &amp;nbsp;Student" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=#315477;strokeWidth=2;fontColor=#18324B;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="105" width="260" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="frontend" value="&lt;b&gt;WEB APPLICATION (FRONTEND)&lt;/b&gt;&lt;br&gt;HTML&amp;nbsp; • &amp;nbsp;CSS&amp;nbsp; • &amp;nbsp;JavaScript" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F3FF;strokeColor=#315477;strokeWidth=2;fontColor=#18324B;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="430" y="105" width="340" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="render" value="&lt;b&gt;RENDER&lt;/b&gt;&lt;br&gt;Static website hosting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF7EF;strokeColor=#315477;strokeWidth=2;fontColor=#18324B;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="875" y="105" width="230" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="cloud-label" value="SUPABASE — MANAGED BACKEND CLOUD SERVICES" style="text;html=1;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#315477;" vertex="1" parent="1">
+          <mxGeometry x="205" y="270" width="760" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="auth" value="&lt;b&gt;SUPABASE AUTHENTICATION&lt;/b&gt;&lt;br&gt;Registration • Login • User sessions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF1DD;strokeColor=#315477;strokeWidth=2;fontColor=#18324B;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="75" y="350" width="300" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="&lt;b&gt;SUPABASE POSTGRESQL DATABASE&lt;/b&gt;&lt;br&gt;Profiles • Categories&lt;br&gt;Documents metadata • Activity logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0EAFF;strokeColor=#315477;strokeWidth=2;fontColor=#18324B;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="435" y="350" width="330" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="storage" value="&lt;b&gt;SUPABASE STORAGE&lt;/b&gt;&lt;br&gt;Private academic document files&lt;br&gt;Upload / Download" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E5F6F1;strokeColor=#315477;strokeWidth=2;fontColor=#18324B;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="825" y="350" width="300" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="github" value="&lt;b&gt;GITHUB REPOSITORY&lt;/b&gt;&lt;br&gt;index.html • style.css • script.js&lt;br&gt;database.sql • README.md" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#315477;strokeWidth=2;fontColor=#18324B;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="430" y="575" width="340" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="Use website" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B91;strokeWidth=2;fontSize=11;fontColor=#34495E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="frontend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="Website hosted on" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B91;strokeWidth=2;fontSize=11;fontColor=#34495E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="frontend" target="render">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="Sign in / Register" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B91;strokeWidth=2;fontSize=11;fontColor=#34495E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="frontend" target="auth">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="Read / Write application data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B91;strokeWidth=2;fontSize=11;fontColor=#34495E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="frontend" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="Upload / Download files" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B91;strokeWidth=2;fontSize=11;fontColor=#34495E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="frontend" target="storage">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="Stores file path and metadata" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6A5AA6;strokeWidth=2;fontSize=10;fontColor=#51447F;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="db" target="storage">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="Render deploys from GitHub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B91;strokeWidth=2;fontSize=11;fontColor=#34495E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="github" target="render">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="The browser-based frontend calls Supabase services using the project's configured client key.&lt;br&gt;Database Row Level Security (RLS) and private Storage policies control permitted access." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBE6;strokeColor=#D6B656;fontColor=#5B4A1B;fontSize=11;align=left;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="220" y="720" width="760" height="55" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
